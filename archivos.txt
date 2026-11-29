@@ -1,7 +1,7 @@
 4ec1d27d1b79e1924a59e643808502a1be8e8dcd	comun/api.js
 2fb282453c6e028c9e0e88234bd79a18b5d39ec7	comun/cajas.js
 9ff48914fc3daae1dd7228429f42b03327a9da8d	comun/campos.js
-4e1d999218d5b6b51cf3f838f4ce875f3c86f388	comun/config.js
+b593ac929e7349d694335b3be26e9cd98383e3a0	comun/config.js
 b16214955da9607f4cb3f22e711e6cfc6b1c29b0	comun/demo.js
 da9b07fa745090897c17630e02a098427153dc86	comun/icono.svg
 cf35e3c945d9600ce6795552eca87eac570b8ec2	comun/jszip.min.js
