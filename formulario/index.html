@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Tu tarjeta NFC · Foto Estudio Graciela</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f6efe5">
+<meta property="og:title" content="Datos para tu tarjeta NFC · Foto Estudio Graciela">
+<meta property="og:description" content="Llena aquí tus redes, WhatsApp, estilo y referencias. Se guarda solo.">
+<link rel="icon" href="../comun/icono.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Great+Vibes&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../comun/plataforma.css">
+<style>
+html{background:var(--paper)}
+body{background:radial-gradient(120% 40% at 50% 0%,#efe2d2,var(--paper) 55%) fixed}
+.hero{text-align:center;padding:calc(34px + env(safe-area-inset-top)) 22px 6px}
+.hero .marca{font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:var(--ink2)}
+.hero h1{font-family:'Great Vibes',cursive;font-weight:400;font-size:3.1rem;line-height:1.1;color:var(--acc2);margin-top:8px}
+.hero p{color:var(--ink2);max-width:36ch;margin:10px auto 0;font-size:.97rem}
+.prog{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:12px;max-width:640px;margin:0 auto;padding:12px 16px;padding-top:calc(12px + env(safe-area-inset-top));background:linear-gradient(var(--paper) 70%,transparent)}
+.prog .b{flex:1;height:6px;border-radius:6px;background:var(--line);overflow:hidden}.prog .b i{display:block;height:100%;width:0;background:var(--acc);transition:width .4s}
+.prog small{font-size:.78rem;color:var(--ink2);white-space:nowrap}
+main{max-width:640px;margin:0 auto;padding:6px 16px 140px}
+.sec{margin-top:18px;animation:entra .4s both}
+.sec-cab{display:flex;align-items:center;gap:12px}
+.sec-cab .n{width:34px;height:34px;border-radius:50%;background:var(--ink);color:var(--paper);display:grid;place-items:center;font-weight:600;flex:none}
+.sec-cab h2{font-size:1.6rem}
+.sec-cab p{color:var(--ink2);font-size:.86rem;margin-top:2px}
+.sec .card{margin-top:12px}
+.pie{position:fixed;left:0;right:0;bottom:0;z-index:20;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--paper) 35%)}
+.pie .in{max-width:640px;margin:0 auto;display:flex;gap:10px;align-items:center}
+.pie small{flex:1;color:var(--ink2);font-size:.8rem}
+.fin{text-align:center;padding:60px 22px}
+.fin h2{font-size:2.2rem}
+.fin p{color:var(--ink2);margin-top:8px;max-width:34ch;margin-left:auto;margin-right:auto}
+.fin .ok{width:74px;height:74px;border-radius:50%;background:var(--ok-s);color:var(--ok);display:grid;place-items:center;margin:0 auto 14px}
+.fin .ok svg{width:38px;height:38px;stroke:currentColor;fill:none;stroke-width:2.2}
+fieldset{border:0;min-width:0}
+.toggle{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px;font-size:.95rem;cursor:pointer}
+.toggle input{width:22px;height:22px;flex:none;accent-color:var(--acc)}
+</style>
+</head>
+<body>
+<div id="app"><div class="cargador"></div></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>

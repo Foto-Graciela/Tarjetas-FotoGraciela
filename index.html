@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Tarjetas NFC · Foto Estudio Graciela</title>
+<meta name="description" content="Tarjetas PVC con NFC y QR: tus redes, WhatsApp y reseñas de Google en un toque.">
+<meta name="theme-color" content="#1b1510">
+<link rel="icon" href="comun/icono.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,500&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Jost,system-ui,sans-serif;color:#f6efe5;min-height:100svh;display:grid;place-items:center;padding:32px 22px;text-align:center;
+  background:radial-gradient(120% 70% at 50% 0%,#3a2c20,#241d16 50%,#1b1510)}
+.chip{width:120px;height:76px;margin:0 auto 26px;border-radius:12px;background:linear-gradient(135deg,#c5572a,#7a2f12);position:relative;box-shadow:0 20px 40px -14px rgba(197,87,42,.7);animation:flota 4s ease-in-out infinite}
+.chip::before{content:"";position:absolute;left:16px;top:22px;width:24px;height:18px;border-radius:4px;background:#e7c88f}
+.chip svg{position:absolute;right:14px;top:18px;width:38px;height:38px;color:#fff}
+@keyframes flota{50%{transform:translateY(-8px) rotate(-3deg)}}
+h1{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:clamp(2.4rem,9vw,3.4rem);line-height:1}
+h1 i{color:#e07a4a;font-weight:500}
+p{color:rgba(246,239,229,.75);max-width:34ch;margin:14px auto 0;line-height:1.55}
+.bts{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:28px}
+a{display:inline-flex;align-items:center;height:48px;padding:0 22px;border-radius:14px;color:#f6efe5;text-decoration:none;font-weight:500;box-shadow:inset 0 0 0 1.5px rgba(246,239,229,.3)}
+a.pri{background:#c5572a;box-shadow:none}
+small{display:block;margin-top:40px;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:rgba(246,239,229,.4)}
+@media (prefers-reduced-motion:reduce){.chip{animation:none}}
+</style>
+</head>
+<body>
+<main>
+  <div class="chip" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 8.5a5 5 0 0 1 0 7M9.5 6a9 9 0 0 1 0 12M13 3.5a13 13 0 0 1 0 17"/></svg></div>
+  <h1>Tarjetas <i>NFC</i></h1>
+  <p>Acerca tu teléfono o escanea el QR: WhatsApp, redes, ubicación y reseñas de Google de tu negocio en una sola página.</p>
+  <div class="bts">
+    <a class="pri" href="foto-graciela/">Ver un ejemplo</a>
+    <a href="https://wa.me/527331690523?text=Hola%2C%20quiero%20una%20tarjeta%20NFC" target="_blank" rel="noopener">Quiero la mía</a>
+  </div>
+  <small>Foto Estudio Graciela · Iguala</small>
+</main>
+</body>
+</html>

@@ -1,0 +1,17 @@
+{
+  "id": "foto-graciela",
+  "negocio": "Foto Estudio Graciela",
+  "giro": "Fotografía · Video · Impresión",
+  "eslogan": "Más de 60 años capturando tus momentos",
+  "descripcion": "Sesiones de estudio, eventos, impresión de fotos, credenciales e invitaciones digitales en el centro de Iguala.",
+  "direccion": "Emiliano Zapata 13-B, Col. Centro, Iguala de la Independencia, Gro. C.P. 40000",
+  "horario": "Lunes a sábado 9:00 a. m. a 7:45 p. m.\nDomingo 9:00 a. m. a 1:45 p. m.",
+  "enlaces": [
+    { "tipo": "whatsapp", "valor": "7331690523", "etiqueta": "WhatsApp del estudio", "mensaje": "Hola, quiero información", "visible": true },
+    { "tipo": "whatsapp", "valor": "7331180349", "etiqueta": "Manda tus fotos a imprimir", "mensaje": "Hola, quiero imprimir unas fotos", "visible": true },
+    { "tipo": "llamar", "valor": "7331690523", "etiqueta": "Llamar", "visible": true },
+    { "tipo": "maps", "valor": "Foto Estudio Graciela, Emiliano Zapata 13-B, Centro, Iguala de la Independencia, Gro.", "etiqueta": "Cómo llegar", "visible": true },
+    { "tipo": "web", "valor": "https://fotograciela.web.app/", "etiqueta": "Invitaciones digitales", "visible": true }
+  ],
+  "vcard": true
+}

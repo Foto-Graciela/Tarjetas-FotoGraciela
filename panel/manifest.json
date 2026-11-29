@@ -1,0 +1,14 @@
+{
+  "name": "CONEC-TA · Tarjetas NFC",
+  "short_name": "CONEC-TA",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6efe5",
+  "theme_color": "#f6efe5",
+  "icons": [
+    { "src": "icono-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icono-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icono-mask.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

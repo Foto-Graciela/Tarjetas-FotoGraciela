@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>CONEC-TA · Tarjetas NFC</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f6efe5">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="../comun/icono.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icono-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="CONEC-TA">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cormorant+Garamond:wght@500;600;700&family=Fredoka:wght@500;600&family=Great+Vibes&family=Jost:wght@300;400;500;600&family=Montserrat:wght@600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../comun/plataforma.css">
+<style>
+html{background:var(--paper)}
+.barra{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:10px;padding:10px 14px;padding-top:calc(10px + env(safe-area-inset-top));background:rgba(246,239,229,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.barra h1{font-size:1.5rem;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.barra h1 b{color:var(--acc)}
+main{max-width:760px;margin:0 auto;padding:14px 14px 120px}
+.busca{margin:4px 0 6px}
+.tarj{display:flex;gap:12px;align-items:center;padding:14px;margin-top:10px;cursor:pointer;transition:transform .12s;width:100%;text-align:left}
+.tarj:active{transform:scale(.99)}
+.tarj .av{width:50px;height:50px;border-radius:14px;background:var(--acc-s);color:var(--acc2);display:grid;place-items:center;font-family:var(--serif);font-weight:700;font-size:1.5rem;flex:none;overflow:hidden}
+.tarj .av img{width:100%;height:100%;object-fit:cover}
+.tarj .tx{flex:1;min-width:0}
+.tarj h3{font-size:1.25rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tarj small{color:var(--ink2);font-size:.8rem;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tarj .der{text-align:right;display:flex;flex-direction:column;gap:6px;align-items:flex-end}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:10px 14px;max-width:760px;margin:0 auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{height:38px;padding:0 14px;border-radius:999px;font-size:.9rem;font-weight:500;white-space:nowrap;border:1.5px solid var(--line2);background:#fff;flex:none}
+.tab.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.sec h2{font-size:1.6rem;margin-bottom:2px}
+.sec p.ayuda{color:var(--ink2);font-size:.88rem}
+.sec .card{margin-top:14px}
+.estado-guardado{font-size:.78rem;color:var(--ink2);white-space:nowrap}
+.fila-bts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.liga{display:flex;gap:8px;align-items:center;margin-top:8px}
+.liga input{font-size:.85rem;padding:10px 12px}
+.prev-qr{margin-top:14px;display:grid;place-items:center;background:repeating-conic-gradient(#eee 0 25%,#fff 0 50%) 0 0/20px 20px;border-radius:14px;padding:14px}
+.prev-qr canvas{max-width:100%;height:auto;max-height:440px;border-radius:6px;box-shadow:0 10px 30px -10px rgba(0,0,0,.35)}
+.toggle{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px;font-size:.95rem;cursor:pointer}
+.toggle input{width:22px;height:22px;flex:none;accent-color:var(--acc)}
+textarea.prompt{min-height:340px;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace}
+.paso{display:flex;gap:10px;margin-top:10px;font-size:.92rem}
+.paso b{width:26px;height:26px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;flex:none;font-size:.8rem}
+.aviso-api{background:var(--wait-s);color:var(--wait);padding:12px 14px;border-radius:12px;font-size:.9rem;margin-bottom:12px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.stats div{background:var(--paper2);border-radius:12px;padding:10px;text-align:center}
+.stats b{display:block;font-family:var(--serif);font-size:1.6rem;line-height:1.2}
+.stats small{color:var(--ink2);font-size:.75rem}
+.fab{position:fixed;right:calc(18px + env(safe-area-inset-right));bottom:calc(18px + env(safe-area-inset-bottom));z-index:30;box-shadow:0 12px 30px -8px rgba(0,0,0,.4)}
+.filtros{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin-bottom:4px}
+.filtros::-webkit-scrollbar{display:none}
+</style>
+</head>
+<body>
+<div id="app"><div class="cargador"></div></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>
