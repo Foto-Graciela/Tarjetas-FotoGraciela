@@ -11,11 +11,11 @@ El sitio vive dentro del mismo proyecto de Firebase de las invitaciones (`invita
 3. Configuración del proyecto → **Propiedades del script** → agrega:
    - `PIN` = la contraseña que quieras para el panel.
    - (opcional) `CORREO_AVISOS` = correo donde quieres el aviso cuando un cliente envía el formulario.
-4. Configuración del proyecto → **Proyecto de Google Cloud** → Cambiar proyecto → pon el número **557591079202** (el de las invitaciones).
-5. Ejecuta la función **`crearSitio`** (acepta los permisos). Crea `nfc-foto-graciela.web.app`.
-6. Ejecuta **`instalar`**: crea la hoja "CONEC-TA · Tarjetas NFC", la carpeta de Drive "Tarjetas NFC Foto Graciela" y la publicación automática cada 10 min.
-7. Ejecuta **`publicarAhora`** para la primera publicación.
-8. **Implementar → Nueva implementación → Aplicación web** — Ejecutar como: *Yo* · Quién tiene acceso: *Cualquier usuario*. Copia la URL que termina en `/exec`.
+4. Ejecuta **`instalar`** (acepta los permisos): crea la hoja "CONEC-TA · Tarjetas NFC" y la carpeta de Drive "Tarjetas NFC Foto Graciela".
+5. Publicación: en el Apps Script de la plataforma de invitaciones (Hosting.gs) el sitio `tarjetas` en `HOST_SITIOS`
+   (`nfc-foto-graciela`, repo `Foto-Graciela/Tarjetas-FotoGraciela`) se publica con la misma cuenta de servicio cada 10 min.
+   Primera vez o con prisa: ejecuta **`publicarTarjetas`** ahí.
+6. **Implementar → Nueva implementación → Aplicación web** — Ejecutar como: *Yo* · Quién tiene acceso: *Cualquier usuario*. Copia la URL que termina en `/exec`.
 
 ## 2. Conectar el panel
 Pega la URL `/exec` en `comun/config.js` (línea `export const API = '';`) y súbelo al repo

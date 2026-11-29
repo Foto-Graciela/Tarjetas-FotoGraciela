@@ -116,9 +116,7 @@ async function lista() {
 }
 
 async function publicarAhora() {
-  if (!await confirmar('¿Publicar ahora?', 'Sube a nfc-foto-graciela.web.app lo último que hay en GitHub. Normalmente se publica solo cada 10 minutos.', 'Publicar')) return;
-  toast('Publicando…');
-  try { const r = await api('publicar'); toast(`Publicado: ${r.archivos} archivos (${r.commit})`); } catch (e) { toast(e.message); }
+  await confirmar('Publicación automática', 'Todo lo que Claude sube a GitHub se publica solo en nfc-foto-graciela.web.app en máximo 10 minutos. Los cambios que haces aquí (teléfonos, redes, horario) se ven al instante.', 'Entendido');
 }
 
 function nueva() {

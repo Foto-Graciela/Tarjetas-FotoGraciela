@@ -469,7 +469,5 @@ function instalar() {
   if (!props.getProperty('PIN')) Logger.log('FALTA: agrega la propiedad PIN con tu contraseña del panel.');
   Logger.log('Hoja: ' + libro_().getUrl());
   Logger.log('Carpeta: ' + carpetaRaiz_().getUrl());
-  ScriptApp.getProjectTriggers().forEach(function (t) { if (t.getHandlerFunction() === 'revisarPublicacion') ScriptApp.deleteTrigger(t); });
-  ScriptApp.newTrigger('revisarPublicacion').timeBased().everyMinutes(10).create();
-  Logger.log('Listo. Publicación automática cada 10 minutos.');
+  Logger.log('Listo. Ahora: Implementar → Nueva implementación → Aplicación web.');
 }

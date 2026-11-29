@@ -22,7 +22,7 @@ e02828b781bf54c054182a07e6d15b8e12940ba0	foto-graciela/qr-tarjeta-vertical.png
 fbe3036b5b73b0d1508cc8d3c14306a6f2f4aba7	foto-graciela/qr.png
 ecfe775c1c643ffe83a6df4635dfba736dbf0961	index.html
 c1dc95e0be73cae2f7561a73aa00f5381863fe5f	kit/tarjeta-kit.js
-065a76cf7178fe960d292a72c775754cb906245f	panel/app.js
+83b8756e255f2b988f0932ad3a29f77f40358936	panel/app.js
 0624330b14fe9348bf6fb741ffb241c313c35aa5	panel/icono-180.png
 936bcaf0f065178175a30aa433171d87cf2bf388	panel/icono-192.png
 b43da8831e081d7bff1dcb51ce4bf1803ae265c2	panel/icono-512.png
