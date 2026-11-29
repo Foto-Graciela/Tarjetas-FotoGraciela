@@ -31,7 +31,8 @@ export async function get(params) {
 
 /** Miniatura de un archivo de Drive (solo imágenes), con caché en memoria. */
 const cache = new Map();
-export function miniatura(id, fileId) {
-  if (!cache.has(fileId)) cache.set(fileId, get({ a: 'archivo', id, f: fileId }).then(j => `data:${j.tipo};base64,${j.b64}`).catch(() => ''));
-  return cache.get(fileId);
+export function miniatura(id, fileId, grande = false) {
+  const k = fileId + (grande ? ':g' : '');
+  if (!cache.has(k)) cache.set(k, get({ a: 'archivo', id, f: fileId, ...(grande ? { g: '1' } : {}) }).then(j => `data:${j.tipo};base64,${j.b64}`).catch(() => ''));
+  return cache.get(k);
 }

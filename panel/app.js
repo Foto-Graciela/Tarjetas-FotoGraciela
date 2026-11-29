@@ -6,6 +6,7 @@ import { caja, CSS_CAJAS } from '../comun/cajas.js';
 import { armarPrompt } from '../comun/prompt.js';
 import { crearImagenQr, aPng300, FORMATOS, FUENTES } from '../comun/qr-imagen.js';
 import { urlTarjeta } from '../kit/tarjeta-kit.js';
+import { dibujarTarjeta, contactosDe, PLANTILLAS } from '../comun/pvc.js';
 
 document.head.appendChild(Object.assign(document.createElement('style'), { textContent: CSS_CAMPOS + CSS_CAJAS }));
 const app = document.getElementById('app');
@@ -160,7 +161,7 @@ async function abrir(id) {
   editor();
 }
 
-const tabs = [['datos', 'Datos'], ['botones', 'Botones'], ['diseno', 'Diseño'], ['archivos', 'Archivos'], ['compartir', 'Formulario y NFC'], ['qr', 'Imagen QR'], ['claude', 'Claude']];
+const tabs = [['datos', 'Datos'], ['botones', 'Botones'], ['diseno', 'Diseño'], ['archivos', 'Archivos'], ['compartir', 'Formulario y NFC'], ['pvc', 'Tarjeta PVC'], ['qr', 'Imagen QR'], ['claude', 'Claude']];
 
 function editor() {
   app.innerHTML = '';
@@ -233,7 +234,7 @@ const toggle = (etq, valor, alCambiar) => {
 function pintaTab() {
   const s = app.querySelector('.sec');
   s.innerHTML = '';
-  ({ datos: tabDatos, botones: tabBotones, diseno: tabDiseno, archivos: tabArchivos, compartir: tabCompartir, qr: tabQr, claude: tabClaude })[tabActual](s);
+  ({ datos: tabDatos, botones: tabBotones, diseno: tabDiseno, archivos: tabArchivos, compartir: tabCompartir, pvc: tabPvc, qr: tabQr, claude: tabClaude })[tabActual](s);
 }
 
 function tabDatos(s) {
@@ -347,6 +348,120 @@ function tabCompartir(s) {
 }
 
 async function copiar(t) { try { await navigator.clipboard.writeText(t); toast('Copiado'); } catch { prompt('Copia:', t); } }
+
+
+/* ---------- Tarjeta PVC ---------- */
+
+const imgs = {};
+async function imagenDrive(item) {
+  if (!item) return null;
+  if (imgs[item.id]) return imgs[item.id];
+  const u = await miniatura(T.id, item.id, true); if (!u) return null;
+  const im = new Image(); im.src = u; try { await im.decode(); } catch { return null; }
+  return (imgs[item.id] = im);
+}
+
+function opcionesPvc() {
+  const col = D.colores || [];
+  const base = {
+    plantilla: 'elegante', orientacion: 'h', c1: col[0] || '#241d16', c2: col[1] || '#c5572a', acento: col[2] || '#d8b07a',
+    letra: 'Cormorant Garamond', nombre: D.negocio || '', linea2: D.giro || D.eslogan || '', ocultos: [], logoTinte: 'auto',
+    logoReverso: true, usarFoto: true, estiloQr: 'redondo', tintaQr: '#111111', logoEnQr: false, llamada: 'Acerca tu teléfono o escanea'
+  };
+  D.pvc = D.pvc || {};
+  Object.keys(base).forEach(k => { if (D.pvc[k] === undefined) D.pvc[k] = base[k]; });
+  return D.pvc;
+}
+
+async function opcionesDibujo(lado, extra = {}) {
+  const v = opcionesPvc();
+  const logo = await imagenDrive(D.logo);
+  const foto = v.usarFoto ? await imagenDrive((D.fotos || [])[0]) : null;
+  const contactos = contactosDe(D).filter(c => !v.ocultos.includes(c.texto));
+  return { ...v, ...extra, lado, logo, foto, contactos, url: urlTarjeta(T.id) };
+}
+
+function tabPvc(s) {
+  const v = opcionesPvc();
+  s.append(el('<h2>Tarjeta PVC</h2>'), el('<p class="ayuda">Diseño del anverso y reverso para imprimir en la Zebra con cardPresso (CR80 · 85.6 × 54 mm · 300 dpi). El reverso lleva el QR a la página; el chip NFC va dentro de la tarjeta.</p>'));
+
+  const vista = el(`<div class="card"><div class="pvc-vista"><figure><canvas data-a></canvas><figcaption>Anverso</figcaption></figure><figure><canvas data-r></canvas><figcaption>Reverso</figcaption></figure></div>
+    <div class="fila-bts"><button class="bt pri" data-ba>Descargar anverso</button><button class="bt pri" data-br>Descargar reverso</button><button class="bt sec" data-bb>Descargar ambos</button></div></div>`);
+  s.appendChild(vista);
+
+  const pl = el('<div class="card"><h3 style="font-size:1.3rem">Plantilla</h3><div class="pvc-plantillas"></div></div>');
+  s.appendChild(pl);
+  const rejP = pl.querySelector('.pvc-plantillas');
+  Object.entries(PLANTILLAS).forEach(([k, n]) => {
+    const b = el(`<button type="button" class="pvc-pl ${v.plantilla === k ? 'on' : ''}"><canvas></canvas><span></span></button>`);
+    b.querySelector('span').textContent = n; b.dataset.k = k;
+    b.addEventListener('click', () => { v.plantilla = k; rejP.querySelectorAll('.pvc-pl').forEach(x => x.classList.toggle('on', x === b)); cambio(); dibuja(); });
+    rejP.appendChild(b);
+  });
+
+  const c = el('<div class="card"></div>');
+  const sel = (etq, clave, opciones) => {
+    const f = el(`<label class="campo"><span></span><select></select></label>`); f.querySelector('span').textContent = etq;
+    const se = f.querySelector('select'); Object.entries(opciones).forEach(([k, n]) => se.appendChild(Object.assign(document.createElement('option'), { value: k, textContent: n })));
+    se.value = v[clave]; se.addEventListener('change', () => { v[clave] = se.value; cambio(); dibuja(clave !== 'plantilla'); }); return f;
+  };
+  const color = (etq, clave) => {
+    const f = el(`<label class="campo"><span></span><input type="color" style="height:46px;padding:4px"></label>`); f.querySelector('span').textContent = etq;
+    const i = f.querySelector('input'); i.value = v[clave]; i.addEventListener('input', () => { v[clave] = i.value; cambio(); dibuja(true); }); return f;
+  };
+  const texto = (etq, clave) => { const f = campo(etq, clave, { obj: v }); f.querySelector('input').addEventListener('input', () => dibuja()); return f; };
+  const f1 = el('<div class="fila2"></div>'); f1.append(sel('Orientación', 'orientacion', { h: 'Horizontal', v: 'Vertical' }), sel('Letra del nombre', 'letra', Object.fromEntries(Object.keys(FUENTES).map(k => [k, k]))));
+  const f2 = el('<div class="fila2"></div>'); f2.append(color('Color principal', 'c1'), color('Color secundario', 'c2'));
+  const f3 = el('<div class="fila2"></div>'); f3.append(color('Acento (detalles, oro)', 'acento'), color('Color del código QR', 'tintaQr'));
+  const f4 = el('<div class="fila2"></div>'); f4.append(sel('Color del logo', 'logoTinte', { auto: 'Automático', original: 'Original', claro: 'Blanco', oscuro: 'Oscuro' }), sel('Estilo del QR', 'estiloQr', { redondo: 'Redondeado', puntos: 'Puntos', cuadros: 'Clásico' }));
+  c.append(f1, f2, f3, texto('Nombre', 'nombre'), texto('Segunda línea', 'linea2'), texto('Texto del reverso', 'llamada'), f4);
+  if (!D.logo) c.append(el('<p class="ayuda" style="margin-top:12px;color:var(--ink2);font-size:.85rem">Sube el logo en Archivos para ponerlo en la tarjeta.</p>'));
+  c.append(toggle('Logo también en el reverso', v.logoReverso, x => { v.logoReverso = x; cambio(); dibuja(); }));
+  if (D.logo) c.append(toggle('Logo en el centro del QR', v.logoEnQr, x => { v.logoEnQr = x; cambio(); dibuja(); }));
+  if ((D.fotos || []).length) c.append(toggle('Usar la primera foto (plantilla "Con foto")', v.usarFoto, x => { v.usarFoto = x; cambio(); dibuja(true); }));
+  s.appendChild(c);
+
+  const cs = contactosDe(D);
+  const ct = el('<div class="card"><h3 style="font-size:1.3rem">Datos en el anverso</h3><p class="ayuda" style="color:var(--ink2);font-size:.85rem">Salen de los Botones y la dirección. Caben hasta 4.</p><div data-c></div></div>');
+  if (!cs.length) ct.querySelector('[data-c]').append(el('<p style="margin-top:10px;color:var(--ink2)">Agrega WhatsApp o redes en Botones.</p>'));
+  cs.forEach(x => ct.querySelector('[data-c]').append(toggle(x.texto, !v.ocultos.includes(x.texto), on => { v.ocultos = on ? v.ocultos.filter(t => t !== x.texto) : [...v.ocultos, x.texto]; cambio(); dibuja(); })));
+  s.appendChild(ct);
+
+  const cl = el(`<div class="card" hidden data-claude><h3 style="font-size:1.3rem">Diseño hecho por Claude</h3><p class="ayuda" style="color:var(--ink2);font-size:.85rem">Con el estilo exacto de la página.</p>
+    <div class="pvc-vista"><figure><img data-ca alt="Anverso hecho por Claude"><figcaption><a data-da download>Descargar anverso</a></figcaption></figure><figure><img data-cr alt="Reverso hecho por Claude"><figcaption><a data-dr download>Descargar reverso</a></figcaption></figure></div></div>`);
+  const base = urlTarjeta(T.id);
+  const ia = cl.querySelector('[data-ca]'), ir = cl.querySelector('[data-cr]');
+  ia.onload = () => { cl.hidden = false; }; ia.src = base + 'tarjeta-anverso.png'; ir.src = base + 'tarjeta-reverso.png';
+  cl.querySelector('[data-da]').href = ia.src; cl.querySelector('[data-dr]').href = ir.src;
+  s.appendChild(cl);
+
+  const cvA = vista.querySelector('[data-a]'), cvR = vista.querySelector('[data-r]');
+  let n = 0, tMin = null;
+  const copia = (dst, src) => { dst.width = src.width; dst.height = src.height; dst.getContext('2d').drawImage(src, 0, 0); dst.classList.toggle('vert', src.height > src.width); };
+  async function dibuja(minis = false) {
+    const yo = ++n;
+    const [a, r] = await Promise.all([dibujarTarjeta(await opcionesDibujo('anverso')), dibujarTarjeta(await opcionesDibujo('reverso'))]);
+    if (yo !== n) return;
+    copia(cvA, a); copia(cvR, r);
+    if (minis) { clearTimeout(tMin); tMin = setTimeout(miniaturas, 300); }
+  }
+  async function miniaturas() {
+    for (const b of rejP.querySelectorAll('.pvc-pl')) {
+      const cv = await dibujarTarjeta(await opcionesDibujo('anverso', { plantilla: b.dataset.k }));
+      copia(b.querySelector('canvas'), cv);
+    }
+  }
+  const baja = async lado => {
+    const cv = await dibujarTarjeta(await opcionesDibujo(lado));
+    const blob = await aPng300(cv);
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `${T.id}-tarjeta-${lado}.png`;
+    document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 2000);
+  };
+  vista.querySelector('[data-ba]').addEventListener('click', () => baja('anverso'));
+  vista.querySelector('[data-br]').addEventListener('click', () => baja('reverso'));
+  vista.querySelector('[data-bb]').addEventListener('click', async () => { await baja('anverso'); await baja('reverso'); });
+  dibuja(true);
+}
 
 /* ---------- Imagen QR ---------- */
 

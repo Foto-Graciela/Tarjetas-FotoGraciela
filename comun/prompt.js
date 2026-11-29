@@ -6,6 +6,7 @@ const lin = (k, v) => v ? `- ${k}: ${v}\n` : '';
 
 export function armarPrompt(t, d) {
   const url = DOMINIO + t.id + '/';
+  const pv = d.pvc || {};
   let p = '';
   p += `Usa la skill **tarjeta-nfc-foto-graciela**.\n\n`;
   p += `Crea la página de la tarjeta NFC/PVC de "${d.negocio || t.id}" para Foto Estudio Graciela.\n`;
@@ -53,6 +54,7 @@ export function armarPrompt(t, d) {
 
   p += `## Datos extra para el diseño\n${(d.extra || '(nada)').trim()}\n\n`;
 
+  if (d.pvc) p += `## Tarjeta PVC (lo que elegiste en el panel, úsalo de guía)\n- Plantilla: ${pv.plantilla || ''} · orientación ${pv.orientacion === 'v' ? 'vertical' : 'horizontal'} · colores ${[pv.c1, pv.c2, pv.acento].filter(Boolean).join(', ')} · letra ${pv.letra || ''}\n\n`;
   if (d.notasEdgar) p += `## Notas de Edgar\n${d.notasEdgar.trim()}\n\n`;
 
   p += `## Entregables\n`;
@@ -60,6 +62,7 @@ export function armarPrompt(t, d) {
   p += `2. \`${t.id}/datos.json\` (datos públicos) y conexión con el kit para que lo que Edgar cambie en CONEC-TA se vea solo.\n`;
   p += `3. \`${t.id}/portada.jpg\` 1200×630 para la vista previa en WhatsApp.\n`;
   p += `4. \`${t.id}/qr.png\` (1200×1200) y \`${t.id}/qr-tarjeta.png\` (CR80 1011×638, 300 dpi) con el QR a ${url}, con el mismo estilo de la página. Decodifícalos para comprobar.\n`;
-  p += `5. Actualiza archivos.txt, commit y push a main. Dame los links de todo.\n`;
+  p += `5. Tarjeta PVC con el estilo de la página: \`${t.id}/tarjeta-anverso.png\` y \`${t.id}/tarjeta-reverso.png\` (CR80 ${pv.orientacion === 'v' ? '638×1011 vertical' : '1011×638 horizontal'}, 300 dpi, margen seguro de 4 mm). Anverso: logo, nombre${pv.linea2 ? ' y "' + pv.linea2 + '"' : ''} y datos de contacto; reverso: QR a ${url} + ícono NFC + "${pv.llamada || 'Acerca tu teléfono o escanea'}". Decodifica el QR.\n`;
+  p += `6. Actualiza archivos.txt, commit y push a main. Dame los links de todo.\n`;
   return p;
 }

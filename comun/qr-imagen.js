@@ -16,10 +16,10 @@ export const FUENTES = {
   'Great Vibes': "400 {t}px 'Great Vibes', cursive",
   'Fredoka': "600 {t}px Fredoka, system-ui, sans-serif"
 };
-const fuente = (nombre, t) => (FUENTES[nombre] || FUENTES.Jost).replace('{t}', Math.round(t));
+export const fuente = (nombre, t) => (FUENTES[nombre] || FUENTES.Jost).replace('{t}', Math.round(t));
 const SANS = t => `500 ${Math.round(t)}px Jost, system-ui, sans-serif`;
 
-function rr(ctx, x, y, w, h, r) {
+export function rr(ctx, x, y, w, h, r) {
   r = Math.max(0, Math.min(r, w / 2, h / 2));
   ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r);
   ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath();
@@ -59,20 +59,20 @@ export async function dibujarQr(ctx, texto, x, y, lado, { tinta = '#111', claro 
   }
 }
 
-function nfc(ctx, x, y, t, color) {
+export function nfc(ctx, x, y, t, color) {
   ctx.save(); ctx.strokeStyle = color; ctx.fillStyle = color; ctx.lineWidth = t * 0.09; ctx.lineCap = 'round';
   [0.2, 0.36, 0.52].forEach(r => { ctx.beginPath(); ctx.arc(x, y + t / 2, t * r, -Math.PI / 4, Math.PI / 4); ctx.stroke(); });
   ctx.beginPath(); ctx.arc(x, y + t / 2, t * 0.05, 0, 7); ctx.fill();
   ctx.restore();
 }
 
-function ajusta(ctx, txt, maxW, f, t0, tMin) {
+export function ajusta(ctx, txt, maxW, f, t0, tMin) {
   let t = t0; ctx.font = f(t);
   while (ctx.measureText(txt).width > maxW && t > tMin) { t -= 2; ctx.font = f(t); }
   return t;
 }
 
-function partir(ctx, txt, maxW) {
+export function partir(ctx, txt, maxW) {
   const pal = String(txt || '').split(/\s+/).filter(Boolean), l = []; let a = '';
   pal.forEach(p => { const b = a ? a + ' ' + p : p; if (ctx.measureText(b).width > maxW && a) { l.push(a); a = p; } else a = b; });
   if (a) l.push(a);

@@ -1,4 +1,4 @@
-b2728efd6276316d4f85e1940b8d557aee9175fd	comun/api.js
+4ec1d27d1b79e1924a59e643808502a1be8e8dcd	comun/api.js
 2fb282453c6e028c9e0e88234bd79a18b5d39ec7	comun/cajas.js
 9ff48914fc3daae1dd7228429f42b03327a9da8d	comun/campos.js
 4e1d999218d5b6b51cf3f838f4ce875f3c86f388	comun/config.js
@@ -7,8 +7,9 @@ da9b07fa745090897c17630e02a098427153dc86	comun/icono.svg
 cf35e3c945d9600ce6795552eca87eac570b8ec2	comun/jszip.min.js
 83b457aa32affd98dfcd3e75d37f8da7b761e399	comun/logo-graciela.png
 f2262758776284200e0e129a058218b3b5f289c2	comun/plataforma.css
-c084a6a80ca2d1fb786510065e2f7db770ce1b85	comun/prompt.js
-e212d14b54c2ca5dcec8ca59b819b6680af44aaf	comun/qr-imagen.js
+789fbff39cf49dac7d6aa5ac1de1ebb6169cc320	comun/prompt.js
+bcbbbf3e0b61b0a9b45289c4a2867632bbec0a91	comun/pvc.js
+8f0c7c4bc8b73883ba2099e3d9b8d41107e3550c	comun/qr-imagen.js
 df13f829bf41f36b82f0ed85751ed3b4c39cfeb8	comun/qrcode.js
 5502585fa69c040111420ebf037a62c9cdecfa91	formulario/app.js
 0772ddc20d94261e120e72d24334d796acd12bbf	formulario/index.html
@@ -21,11 +22,11 @@ e02828b781bf54c054182a07e6d15b8e12940ba0	foto-graciela/qr-tarjeta-vertical.png
 fbe3036b5b73b0d1508cc8d3c14306a6f2f4aba7	foto-graciela/qr.png
 ecfe775c1c643ffe83a6df4635dfba736dbf0961	index.html
 c1dc95e0be73cae2f7561a73aa00f5381863fe5f	kit/tarjeta-kit.js
-1032f0ae8d45370db97a7d6a231751c9df1793ac	panel/app.js
+065a76cf7178fe960d292a72c775754cb906245f	panel/app.js
 0624330b14fe9348bf6fb741ffb241c313c35aa5	panel/icono-180.png
 936bcaf0f065178175a30aa433171d87cf2bf388	panel/icono-192.png
 b43da8831e081d7bff1dcb51ce4bf1803ae265c2	panel/icono-512.png
 7a2b086a05d510753d4f04fc128cc90b95527bec	panel/icono-mask.png
-0eda2bac957d2e189d64cf1f7125a354f69b7406	panel/index.html
+274db7a98cdde56347321ca97c27aaf319b8b4ae	panel/index.html
 3578d986075087c687793ec97b20ee445430a50a	panel/manifest.json
 d9daa463c067165f7e70ac1e17b38bdd2bf22d25	panel/sw.js

@@ -20,7 +20,7 @@ function doGet(e) {
   var p = (e && e.parameter) || {};
   try {
     if (p.a === 'pub') return json_(publico_(p.id, p.v === '1'));
-    if (p.a === 'archivo') return json_(archivoPublico_(p.id, p.f));
+    if (p.a === 'archivo') return json_(archivoPublico_(p.id, p.f, p.g === '1'));
     return json_({ ok: true, app: 'CONEC-TA' });
   } catch (err) {
     return json_({ ok: false, error: String(err.message || err) });
@@ -312,16 +312,17 @@ function quitar_(id, fileId) {
 }
 
 /** Miniaturas para el panel y el formulario (solo imágenes de la carpeta de esa tarjeta). */
-function archivoPublico_(id, fileId) {
+function archivoPublico_(id, fileId, grande) {
   var f = buscar_(id); if (!f) throw new Error('No existe');
   var a = DriveApp.getFileById(fileId);
   var padres = a.getParents();
   if (!padres.hasNext() || padres.next().getId() !== f.carpeta) throw new Error('No permitido');
   var tipo = a.getMimeType();
   if (!/^image\//.test(tipo)) throw new Error('Solo imágenes');
-  var bytes;
-  try { bytes = a.getThumbnail().getBytes(); tipo = 'image/png'; } catch (x) { bytes = a.getBlob().getBytes(); }
-  if (bytes.length > 4 * 1024 * 1024) throw new Error('Muy pesada para miniatura');
+  var bytes = null;
+  if (grande && a.getSize() <= 6 * 1024 * 1024) bytes = a.getBlob().getBytes();
+  else { try { bytes = a.getThumbnail().getBytes(); tipo = 'image/png'; } catch (x) { bytes = a.getBlob().getBytes(); } }
+  if (bytes.length > 6 * 1024 * 1024) throw new Error('Imagen muy pesada');
   return { ok: true, tipo: tipo, b64: Utilities.base64Encode(bytes) };
 }
 
