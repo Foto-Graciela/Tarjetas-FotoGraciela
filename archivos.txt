@@ -13,7 +13,7 @@ bcbbbf3e0b61b0a9b45289c4a2867632bbec0a91	comun/pvc.js
 df13f829bf41f36b82f0ed85751ed3b4c39cfeb8	comun/qrcode.js
 5502585fa69c040111420ebf037a62c9cdecfa91	formulario/app.js
 0772ddc20d94261e120e72d24334d796acd12bbf	formulario/index.html
-29c9883d79f7d93de3b31668556edea41b32040f	foto-graciela/datos.json
+1bccf1cfab9a1229bf065e597ad069a9546efe64	foto-graciela/datos.json
 be4c66bd2e7b9b228e0d4b1cae26e83086765f21	foto-graciela/index.html
 d5c01c0502e9ed5044f2a5b965caa41a73e37f89	foto-graciela/logo.png
 e39be950120c78c13a317be4668a3bbb5db49cde	foto-graciela/portada.jpg
@@ -21,7 +21,7 @@ e02828b781bf54c054182a07e6d15b8e12940ba0	foto-graciela/qr-tarjeta-vertical.png
 0c9b0490d41340f2220f6ee1bcd091f05724f94b	foto-graciela/qr-tarjeta.png
 fbe3036b5b73b0d1508cc8d3c14306a6f2f4aba7	foto-graciela/qr.png
 ecfe775c1c643ffe83a6df4635dfba736dbf0961	index.html
-c1dc95e0be73cae2f7561a73aa00f5381863fe5f	kit/tarjeta-kit.js
+ae2e260ec64582eebe76876a7f066145935026a1	kit/tarjeta-kit.js
 83b8756e255f2b988f0932ad3a29f77f40358936	panel/app.js
 0624330b14fe9348bf6fb741ffb241c313c35aa5	panel/icono-180.png
 936bcaf0f065178175a30aa433171d87cf2bf388	panel/icono-192.png

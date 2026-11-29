@@ -43,6 +43,7 @@ const I = {
 const soloDig = s => String(s || '').replace(/\D+/g, '');
 const tel52 = s => { const d = soloDig(s); return d.length === 10 ? '52' + d : d; };
 const usuario = s => String(s || '').trim().replace(/^@+/, '').replace(/\/+$/, '');
+const esPlace = s => /^ChIJ[\w-]{10,}$/.test(String(s || '').trim());
 const esUrl = s => /^https?:\/\//i.test(String(s || '').trim());
 const conHttps = s => { s = String(s || '').trim(); if (!s) return ''; return esUrl(s) ? s : (/^[\w-]+(\.[\w-]+)+/.test(s) ? 'https://' + s : ''); };
 const red = (dom, pre = '') => v => esUrl(v) ? v : (/\./.test(v) && !/^@/.test(v) ? conHttps(v) : `https://${dom}/${pre}${encodeURIComponent(usuario(v))}`);
@@ -52,8 +53,8 @@ export const TIPOS = {
   whatsapp:  { nombre: 'WhatsApp', campo: 'Número a 10 dígitos', url: (v, e) => `https://wa.me/${tel52(v)}${e.mensaje ? '?text=' + encodeURIComponent(e.mensaje) : ''}` },
   llamar:    { nombre: 'Llamar', campo: 'Número a 10 dígitos', url: v => `tel:+${tel52(v)}`, propia: true },
   correo:    { nombre: 'Correo', campo: 'correo@ejemplo.com', url: v => /^[^\s@]+@[^\s@]+$/.test(String(v).trim()) ? `mailto:${String(v).trim()}` : '', propia: true },
-  maps:      { nombre: 'Cómo llegar', campo: 'Link de Google Maps o dirección', url: v => esUrl(v) ? v : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(v)}` },
-  resena:    { nombre: 'Califícanos en Google', campo: 'Link para dejar reseña (Google Business → "Pedir reseñas")', url: v => esUrl(v) ? v : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(v)}` },
+  maps:      { nombre: 'Cómo llegar', campo: 'Link de Google Maps, dirección o ID de lugar (ChIJ…)', url: v => esUrl(v) ? v : esPlace(v) ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent('lugar')}&query_place_id=${v.trim()}` : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(v)}` },
+  resena:    { nombre: 'Déjanos tu calificación en Google', campo: 'ID de lugar de Google (ChIJ…) o link de reseña (g.page/r/…)', url: v => esUrl(v) ? v : esPlace(v) ? `https://search.google.com/local/writereview?placeid=${v.trim()}` : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(v)}` },
   web:       { nombre: 'Sitio web', campo: 'www.minegocio.com', url: conHttps },
   instagram: { nombre: 'Instagram', campo: '@usuario o link', url: red('instagram.com') },
   facebook:  { nombre: 'Facebook', campo: 'Link de la página', url: red('facebook.com') },
@@ -161,7 +162,7 @@ export function vcard(d) {
   if (d.negocio) l.push('ORG:' + esc(d.negocio));
   if (d.puesto) l.push('TITLE:' + esc(d.puesto));
   const vistos = new Set();
-  (d.enlaces || []).forEach(e => {
+  ordenTel(d.enlaces).forEach(e => {
     if (!e || !e.valor || e.visible === false) return;
     if (e.tipo === 'llamar' || e.tipo === 'whatsapp') { const n = tel52(e.valor); if (n && !vistos.has(n)) { vistos.add(n); l.push('TEL;TYPE=CELL:+' + n); } }
     else if (e.tipo === 'correo') l.push('EMAIL;TYPE=INTERNET:' + String(e.valor).trim());
@@ -174,7 +175,30 @@ export function vcard(d) {
   return l.join('\r\n');
 }
 
+/** Primero los de llamar, luego WhatsApp */
+const ordenTel = l => [...(l || [])].sort((a, b) => ((a && a.tipo === 'llamar') ? 0 : 1) - ((b && b.tipo === 'llamar') ? 0 : 1));
+const UA = typeof navigator !== 'undefined' ? navigator.userAgent : '';
+const esAndroid = /Android/i.test(UA);
+const esIOS = /iPhone|iPad|iPod/i.test(UA) || (/Macintosh/.test(UA) && typeof document !== 'undefined' && 'ontouchend' in document);
+
+/** Android: abre "Crear contacto" de la app Contactos con todo lleno (sin archivo). */
+export function intentAndroid(d) {
+  const e = (k, v) => v ? `S.${k}=${encodeURIComponent(String(v)).replace(/;/g, '%3B')};` : '';
+  const tels = [], vistos = new Set();
+  ordenTel(d.enlaces).forEach(x => { if (x && x.valor && x.visible !== false && (x.tipo === 'llamar' || x.tipo === 'whatsapp')) { const n = '+' + tel52(x.valor); if (!vistos.has(n)) { vistos.add(n); tels.push(n); } } });
+  const correo = (d.enlaces || []).find(x => x && x.tipo === 'correo' && x.valor);
+  const web = d.id ? urlTarjeta(d.id) : location.href;
+  return 'intent:#Intent;action=android.intent.action.INSERT;type=vnd.android.cursor.dir/raw_contact;'
+    + e('name', d.persona || d.negocio) + e('company', d.persona ? d.negocio : '') + e('job_title', d.puesto)
+    + e('phone', tels[0]) + e('secondary_phone', tels[1]) + e('tertiary_phone', tels[2])
+    + e('email', correo && correo.valor) + e('postal', d.direccion) + e('notes', (d.giro ? d.giro + ' · ' : '') + web)
+    + e('browser_fallback_url', web) + 'end';
+}
+
 export function guardarContacto(d) {
+  if (esAndroid) { location.href = intentAndroid(d); return; }
+  // iPhone/iPad: abre la ficha "Nuevo contacto" de iOS con la vCard en vivo (no descarga archivo)
+  if (esIOS && API && d.id) { location.href = API + '?' + new URLSearchParams({ a: 'vcf', id: d.id }); return; }
   const blob = new Blob([vcard(d)], { type: 'text/vcard;charset=utf-8' });
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);

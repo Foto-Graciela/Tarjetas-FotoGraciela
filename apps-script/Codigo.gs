@@ -20,6 +20,7 @@ function doGet(e) {
   var p = (e && e.parameter) || {};
   try {
     if (p.a === 'pub') return json_(publico_(p.id, p.v === '1'));
+    if (p.a === 'vcf') return vcard_(p.id);
     if (p.a === 'archivo') return json_(archivoPublico_(p.id, p.f, p.g === '1'));
     return json_({ ok: true, app: 'CONEC-TA' });
   } catch (err) {
@@ -424,6 +425,34 @@ function publico_(id, contarVisita) {
     try { hoja_().getRange(f._fila, COLS.indexOf('visitas') + 1).setValue((Number(f.visitas) || 0) + 1); } catch (x) {}
   }
   return o;
+}
+
+/* ---------- Contacto (vCard en vivo para iPhone) ---------- */
+
+function vcard_(id) {
+  var o = publico_(id, false);
+  var esc = function (t) { return String(t || '').replace(/\\/g, '\\\\').replace(/\r?\n/g, '\\n').replace(/([,;])/g, '\\$1'); };
+  var tel = function (v) { var d = String(v).replace(/\D/g, ''); return d.length === 10 ? '52' + d : d; };
+  var l = ['BEGIN:VCARD', 'VERSION:3.0'];
+  if (!o.ok || o.pausada) { l.push('FN:Foto Estudio Graciela'); l.push('END:VCARD'); }
+  else {
+    var nombre = o.persona || o.negocio || 'Contacto';
+    l.push('FN:' + esc(nombre));
+    var p = String(o.persona || '').trim().split(/\s+/);
+    l.push('N:' + (o.persona ? esc(p.slice(1).join(' ')) + ';' + esc(p[0]) : ';' + esc(nombre)) + ';;;');
+    if (o.negocio) l.push('ORG:' + esc(o.negocio));
+    if (o.puesto) l.push('TITLE:' + esc(o.puesto));
+    var vistos = {};
+    (o.enlaces || []).slice().sort(function (a, b) { return (a.tipo === 'llamar' ? 0 : 1) - (b.tipo === 'llamar' ? 0 : 1); }).forEach(function (e) {
+      if (e.tipo === 'llamar' || e.tipo === 'whatsapp') { var n = tel(e.valor); if (n && !vistos[n]) { vistos[n] = 1; l.push('TEL;TYPE=CELL:+' + n); } }
+      else if (e.tipo === 'correo') l.push('EMAIL;TYPE=INTERNET:' + String(e.valor).trim());
+    });
+    if (o.direccion) l.push('ADR;TYPE=WORK:;;' + esc(o.direccion) + ';;;;');
+    l.push('URL:' + DOMINIO + o.id + '/');
+    if (o.giro) l.push('NOTE:' + esc(o.giro));
+    l.push('END:VCARD');
+  }
+  return ContentService.createTextOutput(l.join('\r\n')).setMimeType(ContentService.MimeType.VCARD);
 }
 
 /* ---------- Paquete para Claude ---------- */
