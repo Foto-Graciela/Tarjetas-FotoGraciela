@@ -13,7 +13,7 @@ bcbbbf3e0b61b0a9b45289c4a2867632bbec0a91	comun/pvc.js
 df13f829bf41f36b82f0ed85751ed3b4c39cfeb8	comun/qrcode.js
 5502585fa69c040111420ebf037a62c9cdecfa91	formulario/app.js
 0772ddc20d94261e120e72d24334d796acd12bbf	formulario/index.html
-d4f23a5ec18026b8009c791d80a6afaa72911faa	foto-graciela/datos.json
+29c9883d79f7d93de3b31668556edea41b32040f	foto-graciela/datos.json
 be4c66bd2e7b9b228e0d4b1cae26e83086765f21	foto-graciela/index.html
 d5c01c0502e9ed5044f2a5b965caa41a73e37f89	foto-graciela/logo.png
 e39be950120c78c13a317be4668a3bbb5db49cde	foto-graciela/portada.jpg
