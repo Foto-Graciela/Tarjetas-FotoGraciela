@@ -32,7 +32,7 @@ function icoImg(tipo, color) {
 }
 
 /** Logo recoloreado (original | claro | oscuro) */
-function logoTenido(logo, modo) {
+export function logoTenido(logo, modo) {
   if (!logo || !modo || modo === 'original') return logo;
   const c = document.createElement('canvas'); c.width = logo.naturalWidth || logo.width; c.height = logo.naturalHeight || logo.height;
   const x = c.getContext('2d'); x.drawImage(logo, 0, 0); x.globalCompositeOperation = 'source-in';
@@ -50,7 +50,7 @@ function brilloLogo(logo) {
   const b = n ? s / n : .5; brillo.set(logo, b); return b;
 }
 /** Tinte del logo: el elegido, o automático según el fondo donde va */
-function tinteAuto(o, fondoColor) {
+export function tinteAuto(o, fondoColor) {
   if (o.logoTinte && o.logoTinte !== 'auto') return o.logoTinte;
   if (!o.logo) return 'original';
   const b = brilloLogo(o.logo), claroFondo = esClaro(fondoColor || o.c1);
@@ -59,7 +59,7 @@ function tinteAuto(o, fondoColor) {
   return 'original';
 }
 
-function pintaLogo(ctx, logo, cx, cy, maxW, maxH, alinear = 'centro') {
+export function pintaLogo(ctx, logo, cx, cy, maxW, maxH, alinear = 'centro') {
   if (!logo) return 0;
   const w0 = logo.naturalWidth || logo.width, h0 = logo.naturalHeight || logo.height;
   const k = Math.min(maxW / w0, maxH / h0), w = w0 * k, h = h0 * k;
@@ -84,7 +84,7 @@ function grano(ctx, W, H, a = 0.05) {
   ctx.save(); ctx.globalAlpha = a; ctx.globalCompositeOperation = 'overlay'; ctx.fillStyle = ctx.createPattern(granoCv, 'repeat'); ctx.fillRect(0, 0, W, H); ctx.restore();
 }
 
-function oro(ctx, x0, y0, x1, y1, acento) {
+export function oro(ctx, x0, y0, x1, y1, acento) {
   const g = ctx.createLinearGradient(x0, y0, x1, y1);
   g.addColorStop(0, oscurece(acento, .2)); g.addColorStop(.35, aclara(acento, .45)); g.addColorStop(.55, acento); g.addColorStop(.8, aclara(acento, .3)); g.addColorStop(1, oscurece(acento, .15));
   return g;
@@ -100,7 +100,7 @@ function baseDe(o, lado) {
 }
 
 /* ---------- Fondos ---------- */
-function fondo(ctx, W, H, o, lado) {
+export function fondo(ctx, W, H, o, lado) {
   const { plantilla: p, c1, c2, acento } = o, hor = W > H;
   ctx.save();
   if (p === 'elegante') {
@@ -167,7 +167,7 @@ function fondo(ctx, W, H, o, lado) {
   ctx.restore();
 }
 
-function tintas(o, lado) {
+export function tintas(o, lado) {
   const base = baseDe(o, lado), claro = esClaro(base);
   return { base, claro, texto: claro ? '#1d1a17' : '#ffffff', suave: claro ? 'rgba(29,26,23,.72)' : 'rgba(255,255,255,.8)', acento: o.acento };
 }

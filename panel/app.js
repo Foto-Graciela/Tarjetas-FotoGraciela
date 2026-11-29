@@ -7,6 +7,7 @@ import { armarPrompt } from '../comun/prompt.js';
 import { crearImagenQr, aPng300, FORMATOS, FUENTES } from '../comun/qr-imagen.js';
 import { urlTarjeta } from '../kit/tarjeta-kit.js';
 import { dibujarTarjeta, contactosDe, PLANTILLAS } from '../comun/pvc.js';
+import { dibujarLetrero, textoWifi } from '../comun/letrero.js';
 
 document.head.appendChild(Object.assign(document.createElement('style'), { textContent: CSS_CAMPOS + CSS_CAJAS }));
 const app = document.getElementById('app');
@@ -159,7 +160,7 @@ async function abrir(id) {
   editor();
 }
 
-const tabs = [['datos', 'Datos'], ['botones', 'Botones'], ['diseno', 'Diseño'], ['archivos', 'Archivos'], ['compartir', 'Formulario y NFC'], ['pvc', 'Tarjeta PVC'], ['qr', 'Imagen QR'], ['claude', 'Claude']];
+const tabs = [['datos', 'Datos'], ['botones', 'Botones'], ['diseno', 'Diseño'], ['archivos', 'Archivos'], ['compartir', 'Formulario y NFC'], ['pvc', 'Tarjeta PVC'], ['letrero', 'Letrero Wi-Fi'], ['qr', 'Imagen QR'], ['claude', 'Claude']];
 
 function editor() {
   app.innerHTML = '';
@@ -232,7 +233,7 @@ const toggle = (etq, valor, alCambiar) => {
 function pintaTab() {
   const s = app.querySelector('.sec');
   s.innerHTML = '';
-  ({ datos: tabDatos, botones: tabBotones, diseno: tabDiseno, archivos: tabArchivos, compartir: tabCompartir, pvc: tabPvc, qr: tabQr, claude: tabClaude })[tabActual](s);
+  ({ datos: tabDatos, botones: tabBotones, diseno: tabDiseno, archivos: tabArchivos, compartir: tabCompartir, pvc: tabPvc, letrero: tabLetrero, qr: tabQr, claude: tabClaude })[tabActual](s);
 }
 
 function tabDatos(s) {
@@ -459,6 +460,53 @@ function tabPvc(s) {
   vista.querySelector('[data-br]').addEventListener('click', () => baja('reverso'));
   vista.querySelector('[data-bb]').addEventListener('click', async () => { await baja('anverso'); await baja('reverso'); });
   dibuja(true);
+}
+
+
+/* ---------- Letrero Wi-Fi 6×8" ---------- */
+
+function tabLetrero(s) {
+  const v = opcionesPvc();
+  D.letrero = Object.assign({ titulo: 'Wi-Fi gratis', mostrarClave: true, tituloPagina: 'Síguenos', subPagina: 'Redes, contacto y reseñas', pie: 'O acerca tu teléfono a nuestra tarjeta' }, D.letrero || {});
+  const L = D.letrero;
+  s.append(el('<h2>Letrero Wi-Fi</h2>'), el('<p class="ayuda">Para imprimir a 6 × 8 pulgadas (300 dpi) y ponerlo en el mostrador o la pared: red y contraseña, QR para conectarse con la cámara y QR a la página. Usa la plantilla y colores de la pestaña Tarjeta PVC.</p>'));
+  const vista = el(`<div class="card"><div class="letrero-vista"><canvas></canvas></div>
+    <div class="fila-bts"><button class="bt pri" data-b>Descargar letrero (PNG 6×8")</button></div></div>`);
+  s.appendChild(vista);
+  const c = el('<div class="card"><h3 style="font-size:1.3rem">Wi-Fi</h3></div>');
+  const f = el('<div class="fila2"></div>');
+  const red = campo('Nombre de la red', 'red', { obj: D.wifi }), clave = campo('Contraseña', 'clave', { obj: D.wifi });
+  f.append(red, clave);
+  [red, clave].forEach(x => x.querySelector('input').addEventListener('input', () => dibuja()));
+  const sel = el(`<label class="campo"><span>Seguridad</span><select><option value="WPA">WPA / WPA2 / WPA3 (la normal)</option><option value="WEP">WEP (módems viejos)</option></select></label>`);
+  sel.querySelector('select').value = D.wifi.seguridad || 'WPA';
+  sel.querySelector('select').addEventListener('change', e => { D.wifi.seguridad = e.target.value; cambio(); dibuja(); });
+  c.append(f, sel,
+    toggle('Escribir la contraseña en el letrero', L.mostrarClave, x => { L.mostrarClave = x; cambio(); dibuja(); }),
+    toggle('Mostrar el Wi-Fi también en la página', D.wifi.mostrar, x => { D.wifi.mostrar = x; cambio(); }));
+  s.appendChild(c);
+  const t = el('<div class="card"><h3 style="font-size:1.3rem">Textos</h3></div>');
+  const tx = (etq, k) => { const x = campo(etq, k, { obj: L }); x.querySelector('input').addEventListener('input', () => dibuja()); return x; };
+  const f2 = el('<div class="fila2"></div>'); f2.append(tx('Texto del QR de la página', 'tituloPagina'), tx('Debajo', 'subPagina'));
+  t.append(tx('Título', 'titulo'), f2, tx('Pie (vacío para quitarlo)', 'pie'));
+  s.appendChild(t);
+  const cv = vista.querySelector('canvas');
+  let n = 0;
+  const hacer = async () => dibujarLetrero({ ...(await opcionesDibujo('reverso')), ...L, nombre: v.nombre || D.negocio, wifi: D.wifi });
+  async function dibuja() {
+    const yo = ++n;
+    if (!D.wifi.red) { vista.querySelector('.letrero-vista').innerHTML = '<p class="vacio">Escribe el nombre de la red abajo.</p>'; return; }
+    const r = await hacer(); if (yo !== n) return;
+    const box = vista.querySelector('.letrero-vista'); if (!box.contains(cv)) { box.innerHTML = ''; box.appendChild(cv); }
+    cv.width = r.width; cv.height = r.height; cv.getContext('2d').drawImage(r, 0, 0);
+  }
+  vista.querySelector('[data-b]').addEventListener('click', async () => {
+    if (!D.wifi.red) return toast('Falta el nombre de la red');
+    const blob = await aPng300(await hacer());
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `${T.id}-letrero-wifi-6x8.png`;
+    document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 2000);
+  });
+  dibuja();
 }
 
 /* ---------- Imagen QR ---------- */

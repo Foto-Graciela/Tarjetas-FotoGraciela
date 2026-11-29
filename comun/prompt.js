@@ -63,6 +63,7 @@ export function armarPrompt(t, d) {
   p += `3. \`${t.id}/portada.jpg\` 1200×630 para la vista previa en WhatsApp.\n`;
   p += `4. \`${t.id}/qr.png\` (1200×1200) y \`${t.id}/qr-tarjeta.png\` (CR80 1011×638, 300 dpi) con el QR a ${url}, con el mismo estilo de la página. Decodifícalos para comprobar.\n`;
   p += `5. Tarjeta PVC con el estilo de la página: \`${t.id}/tarjeta-anverso.png\` y \`${t.id}/tarjeta-reverso.png\` (CR80 ${pv.orientacion === 'v' ? '638×1011 vertical' : '1011×638 horizontal'}, 300 dpi, margen seguro de 4 mm). Anverso: logo, nombre${pv.linea2 ? ' y "' + pv.linea2 + '"' : ''} y datos de contacto; reverso: QR a ${url} + ícono NFC + "${pv.llamada || 'Acerca tu teléfono o escanea'}". Decodifica el QR.\n`;
-  p += `6. Actualiza archivos.txt, commit y push a main. Dame los links de todo.\n`;
+  if (d.wifi && d.wifi.red) p += `6. Letrero Wi-Fi \`${t.id}/letrero-wifi.png\` de 6×8 pulgadas (1800×2400, 300 dpi) con el estilo de la página: logo, nombre, red "${d.wifi.red}" y su contraseña (está en datos.json), QR para conectarse (formato WIFI:T:WPA;S:…;P:…;;) y QR a ${url}. Decodifica los dos QR.\n`;
+  p += `${d.wifi && d.wifi.red ? 7 : 6}. Actualiza archivos.txt, commit y push a main. Dame los links de todo.\n`;
   return p;
 }
